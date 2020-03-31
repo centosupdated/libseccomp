@@ -1,15 +1,18 @@
 Summary: Enhanced seccomp library
 Name: libseccomp
 Version: 2.3.1
-Release: 3%{?dist}
+Release: 4%{?dist}
 ExclusiveArch: %{ix86} x86_64 %{arm} aarch64 ppc ppc64 ppc64le s390 s390x
 License: LGPLv2
 Group: System Environment/Libraries
 Source: https://github.com/seccomp/libseccomp/releases/download/v%{version}/%{name}-%{version}.tar.gz
 URL: https://github.com/seccomp/libseccomp
+BuildRequires: git
 %ifnarch s390
 BuildRequires: valgrind
 %endif
+
+Patch001: 001-arch-add-stax-syscall.patch
 
 %description
 The libseccomp library provides an easy to use interface to the Linux Kernel's
@@ -31,7 +34,7 @@ application is allowed to execute, all of which are enforced by the Linux
 Kernel.
 
 %prep
-%setup -q
+%autosetup -p 1 -S git
 
 %build
 %configure
@@ -71,6 +74,9 @@ make V=1 check
 %{_mandir}/man3/*
 
 %changelog
+* Thu Dec 12 2019 Marek Tamaskovic <mtamasko@redhat.com> - 2.3.1-4
+- Added statx syscall
+
 * Wed Feb 22 2017 Paul Moore <pmoore@redhat.com> - 2.3.1-3
 - Added the ppc arch to the build
 
