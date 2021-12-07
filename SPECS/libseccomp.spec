@@ -1,6 +1,6 @@
 Name:           libseccomp
-Version:        2.5.0
-Release:        6%{?dist}
+Version:        2.5.2
+Release:        2%{?dist}
 Summary:        Enhanced seccomp library
 License:        LGPLv2
 URL:            https://github.com/seccomp/libseccomp
@@ -8,11 +8,8 @@ Source0:        %{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
 # Backports from upstream
 
-# Patches pending merge
-## From: https://github.com/seccomp/libseccomp/pull/280
-## Reference: https://bugzilla.redhat.com/show_bug.cgi?id=1865802
-Patch0101:      0101-all-only-request-the-userspace-notification-fd-once.patch
-Patch0102:      0102-system-change-our-notification-fd-handling.patch
+## From: https://github.com/seccomp/libseccomp/commit/5532444587fa5f33a43179ca5cc710f1bb05f51f
+Patch0101:      0101-fix-11-basic-basic_errors-on-old-kernels.patch
 
 BuildRequires:  gcc
 BuildRequires:  gperf
@@ -96,6 +93,11 @@ rm -f tests/36-sim-ipc_syscalls.tests tests/37-sim-ipc_syscalls_be.tests
 %{_libdir}/libseccomp.a
 
 %changelog
+* Fri Nov 05 2021 Zoltan Fridrich <zfridric@redhat.com> - 2.5.2-2
+- fix devel-usability test
+- rebase to 2.5.2
+  resolves: rhbz#2019887
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.5.0-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
