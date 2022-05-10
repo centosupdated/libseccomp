@@ -2,13 +2,16 @@
 
 Summary: Enhanced seccomp library
 Name: libseccomp
-Version: 2.5.1
+Version: 2.5.2
 Release: 1%{?dist}
 ExclusiveArch: %{ix86} x86_64 %{arm} aarch64 mipsel mips64el ppc64 ppc64le s390 s390x
 License: LGPLv2
 Group: System Environment/Libraries
 Source: https://github.com/seccomp/libseccomp/releases/download/v%{version}/%{name}-%{version}.tar.gz
 URL: https://github.com/seccomp/libseccomp
+
+## From: https://github.com/seccomp/libseccomp/commit/5532444587fa5f33a43179ca5cc710f1bb05f51f
+Patch0101:     0101-fix-11-basic-basic_errors-on-old-kernels.patch
 
 Buildrequires: gperf
 %ifarch %{valgrind_arches}
@@ -57,6 +60,8 @@ Kernel.
 %prep
 %setup -q
 
+%patch0101 -p1
+
 %build
 %configure
 make V=1 %{?_smp_mflags}
@@ -99,6 +104,10 @@ make V=1 check
 %{_libdir}/libseccomp.a
 
 %changelog
+* Fri Nov 05 2021 Zoltan Fridrich <zfridric@redhat.com> - 2.5.2-1
+- rebase to 2.5.2
+  resolves: rhbz#2019893
+
 * Thu Feb 18 2021 Radovan Sroka <rsroka@redhat.com> - 2.5.1-1
 - rebase to 2.5.1
   resolves: rhbz#1927635
